@@ -1,0 +1,10 @@
+# Autoriser explicitement les fichiers du projet publiables à la racine.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/dd.py
+!/dd.ps1
+!/ddog
+!/test_dd.py
+!/test_v4.py

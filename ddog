@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Datadog Search CLI - Bash / Linux / Cygwin launcher.
+set -e
+
+SOURCE="${BASH_SOURCE[0]}"
+
+while [ -L "$SOURCE" ]; do
+    DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+    SOURCE="$(readlink "$SOURCE")"
+    [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+
+SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+
+if [[ -n "${DD_PYTHON:-}" ]]; then
+  exec "$DD_PYTHON" "$SCRIPT_DIR/dd.py" "$@"
+fi
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 "$SCRIPT_DIR/dd.py" "$@"
+fi
+if command -v python >/dev/null 2>&1; then
+  exec python "$SCRIPT_DIR/dd.py" "$@"
+fi
+if command -v py >/dev/null 2>&1; then
+  exec py -3 "$SCRIPT_DIR/dd.py" "$@"
+fi
+printf '%s\n' 'Erreur : Python 3.9+ introuvable. Installez Python ou configurez DD_PYTHON.' >&2
+exit 127
